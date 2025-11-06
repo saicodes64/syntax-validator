@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOC Syntax Validator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ TOC Syntax Validator</h1>
+            <p class="subtitle">PDA-Based Context-Free Grammar Validator</p>
+        </div>
+
+        <div class="content">
+            <div>
+                <div class="editor-section">
+                    <div class="section-header">
+                        <span class="icon">📝</span>
+                        <h2>Code Editor</h2>
+                    </div>
+                    <textarea id="codeInput" placeholder="Paste or type your code here...
+// Example:
+function test() {
+  let x = [1, 2, 3];
+  return {a: x};
+}"></textarea>
+                </div>
+                <div class="buttons">
+                    <button onclick="validateCode()">✓ Validate Syntax</button>
+                    <button class="secondary" onclick="clearCode()">🗑 Clear</button>
+                </div>
+            </div>
+
+            <div>
+                <div class="feedback-section">
+                    <div class="section-header">
+                        <span class="icon">📊</span>
+                        <h2>Validation Feedback</h2>
+                    </div>
+                    <div class="feedback-content" id="feedback">
+                        <div class="empty-state">
+                            <div>👉 Paste your code and click "Validate Syntax"</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rules-panel">
+            <div class="rules-header">✓ Validation Rules (CFG Context-Free Grammar)</div>
+            <div class="rule-item">
+                <strong>Bracket Matching:</strong> All opening brackets <code>{</code> <code>[</code> <code>(</code> must have matching closing brackets <code>}</code> <code>]</code> <code>)</code>
+            </div>
+            <div class="rule-item">
+                <strong>Nesting Order:</strong> Brackets must be properly nested (no crossing)
+            </div>
+            <div class="rule-item">
+                <strong>Quote Balance:</strong> Single and double quotes must be balanced
+            </div>
+            <div class="rule-item">
+                <strong>Comment Syntax:</strong> Correctly formatted comments <code>//</code> (line) and <code>/* */</code> (block)
+            </div>
+            <div class="rule-item">
+                <strong>String Handling:</strong> Properly escaped strings with no unmatched quotes inside
+            </div>
+        </div>
+    </div>
+    <script src="./script.js"></script>
+</body>
+</html>
